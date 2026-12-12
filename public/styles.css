@@ -1,0 +1,396 @@
+:root {
+  --green: #1b7f4b;
+  --green-dark: #145c37;
+  --gold: #c8962e;
+  --red: #c0392b;
+  --bg: #f5f3ee;
+  --card: #ffffff;
+  --text: #1f2a24;
+  --muted: #6b7a70;
+  --border: #e2ddd2;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.app-container {
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  padding: 20px 16px 16px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+}
+
+.today-banner {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.nav-bar {
+  display: flex;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-tab .icon { font-size: 1.2rem; }
+
+.nav-tab.active {
+  color: var(--green);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--green);
+}
+
+/* Layout */
+.main-content { padding: 14px; }
+
+.tab-screen { display: none; }
+.tab-screen.active { display: block; }
+
+.card,
+.calendar-header-card,
+.calendar-grid-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+}
+
+.text-subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Calendar header */
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.month-title-wrapper { text-align: center; }
+
+.month-title-wrapper h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+}
+
+.year-badge {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.quick-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.year-buttons { display: flex; gap: 6px; }
+
+/* Buttons */
+.btn {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.btn-outline { background: transparent; }
+
+/* Month grid */
+.calendar-grid-container { padding: 10px; }
+
+.weekdays-header,
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+.weekday .en { font-size: 0.65rem; }
+.weekday.weekend { color: var(--red); }
+
+.day-cell {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #faf9f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+  padding: 2px;
+}
+
+.day-cell.empty {
+  background: transparent;
+  cursor: default;
+}
+
+.day-cell .eth-day {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.day-cell .greg-day {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.day-cell.weekend .eth-day { color: var(--red); }
+.day-cell.has-holiday { border-color: var(--gold); }
+.day-cell.today { background: #e5f3ea; border-color: var(--green); }
+
+.day-cell.selected {
+  background: var(--green);
+  color: #fff;
+}
+
+.day-cell.selected .greg-day { color: #e6f2ea; }
+.day-cell.selected.weekend .eth-day { color: #fff; }
+
+/* Details card */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.details-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-weekday {
+  background: #fbf3e4;
+  color: #8a5d10;
+}
+
+.text-greg {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 10px 0 0;
+}
+
+.holidays-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.holiday-tag {
+  background: #fbf3e4;
+  color: #7a520e;
+  border: 1px solid #efd9a8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+/* Converter */
+.tab-switch {
+  display: flex;
+  background: #f0ede6;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+
+.switch-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.switch-btn.active {
+  background: var(--card);
+  color: var(--green);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.converter-section { display: none; }
+.converter-section.active { display: block; }
+
+.converter-section > label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.select-group {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr;
+  gap: 8px;
+}
+
+select {
+  font: inherit;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  width: 100%;
+  min-width: 0;
+}
+
+.result-box {
+  margin-top: 14px;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid;
+}
+
+.result-green {
+  background: #eaf6ee;
+  border-color: #bfe0cc;
+}
+
+.result-gold {
+  background: #fbf5e8;
+  border-color: #eed9a9;
+}
+
+.result-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: block;
+}
+
+.result-box h3 {
+  margin: 6px 0 4px;
+  font-size: 1.1rem;
+  font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+}
+
+.result-box p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+
+/* Holidays tab */
+.holidays-list {
+  display: grid;
+  gap: 10px;
+}
+
+.holiday-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--card);
+}
+
+.holiday-name {
+  font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.holiday-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+@media (min-width: 600px) {
+  .day-cell .greg-day { font-size: 0.7rem; }
+  .day-cell { min-height: 56px; }
+}
