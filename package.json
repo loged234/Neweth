@@ -1,0 +1,13 @@
+{
+  "name": "neweth",
+  "version": "1.0.0",
+  "description": "EthCalendar - Ethiopian Calendar & Converter",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

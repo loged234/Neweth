@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EthCalendar - Ethiopian Calendar & Converter</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1>Ethiopian Calendar / የኢትዮጵያ ካሌንደር</h1>
+        <p class="today-banner" id="todayBanner">Loading today's date...</p>
+      </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+      <button class="nav-tab active" data-tab="calendarTab">
+        <span class="icon">📅</span>
+        <span>ካሌንደር / Calendar</span>
+      </button>
+      <button class="nav-tab" data-tab="converterTab">
+        <span class="icon">🔄</span>
+        <span>ቀን መለወጫ / Converter</span>
+      </button>
+      <button class="nav-tab" data-tab="holidaysTab">
+        <span class="icon">🎈</span>
+        <span>በዓላት / Holidays</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Tab 1: Calendar Screen -->
+      <section id="calendarTab" class="tab-screen active">
+        <!-- Calendar Header -->
+        <div class="calendar-header-card">
+          <div class="nav-row">
+            <button id="prevMonthBtn" class="btn btn-icon" title="Previous Month">❮</button>
+            <div class="month-title-wrapper">
+              <h2 id="monthTitle">Meskerem / መስከረም</h2>
+              <span id="yearSubTitle" class="year-badge">2017 ዓ.ም (2017 E.C.)</span>
+            </div>
+            <button id="nextMonthBtn" class="btn btn-icon" title="Next Month">❯</button>
+          </div>
+          <div class="quick-controls">
+            <button id="todayBtn" class="btn btn-primary">Today / ዛሬ</button>
+            <div class="year-buttons">
+              <button id="prevYearBtn" class="btn btn-outline">-1 Yr</button>
+              <button id="nextYearBtn" class="btn btn-outline">+1 Yr</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Month Grid -->
+        <div class="calendar-grid-container">
+          <div class="weekdays-header">
+            <div class="weekday weekend"><div>እሁድ</div><div class="en">Sun</div></div>
+            <div class="weekday"><div>ሰኞ</div><div class="en">Mon</div></div>
+            <div class="weekday"><div>ማክሰኞ</div><div class="en">Tue</div></div>
+            <div class="weekday"><div>ረቡዕ</div><div class="en">Wed</div></div>
+            <div class="weekday"><div>ሐሙስ</div><div class="en">Thu</div></div>
+            <div class="weekday"><div>አርብ</div><div class="en">Fri</div></div>
+            <div class="weekday weekend"><div>ቅዳሜ</div><div class="en">Sat</div></div>
+          </div>
+          <div id="monthGrid" class="days-grid"></div>
+        </div>
+
+        <!-- Selected Date Details Card -->
+        <div id="selectedDateCard" class="card details-card">
+          <div class="details-header">
+            <div>
+              <h3 id="detailEthDate">መስከረም 1, 2017 ዓ.ም</h3>
+              <p id="detailEthEnglish" class="text-subtitle">Meskerem 1, 2017 E.C.</p>
+            </div>
+            <span id="detailWeekday" class="badge badge-weekday">እሁድ (Sunday)</span>
+          </div>
+          <p id="detailGregDate" class="text-greg">Gregorian: Wednesday, September 11, 2024</p>
+          <div id="detailHolidays" class="holidays-container"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Converter Screen -->
+      <section id="converterTab" class="tab-screen">
+        <div class="card converter-card">
+          <h2>Date Converter / የቀን መለወጫ</h2>
+          <div class="tab-switch">
+            <button id="modeEthToGreg" class="switch-btn active">Ethiopian ➔ Gregorian</button>
+            <button id="modeGregToEth" class="switch-btn">Gregorian ➔ Ethiopian</button>
+          </div>
+
+          <!-- Eth -> Greg Section -->
+          <div id="sectionEthToGreg" class="converter-section active">
+            <label>Select Ethiopian Date:</label>
+            <div class="select-group">
+              <select id="ethMonthSelect"></select>
+              <select id="ethDaySelect"></select>
+              <select id="ethYearSelect"></select>
+            </div>
+            <div class="result-box result-green">
+              <span class="result-label">Gregorian Date Result:</span>
+              <h3 id="resGregDate">Wednesday, September 11, 2024</h3>
+              <p id="resGregWeekday">Weekday: እሁድ (Sunday)</p>
+            </div>
+          </div>
+
+          <!-- Greg -> Eth Section -->
+          <div id="sectionGregToEth" class="converter-section">
+            <label>Select Gregorian Date:</label>
+            <div class="select-group">
+              <select id="gregMonthSelect"></select>
+              <select id="gregDaySelect"></select>
+              <select id="gregYearSelect"></select>
+            </div>
+            <div class="result-box result-gold">
+              <span class="result-label">Ethiopian Date Result:</span>
+              <h3 id="resEthAmharic">መስከረም 1, 2017 ዓ.ም</h3>
+              <p id="resEthEnglish">Meskerem 1, 2017 E.C.</p>
+              <p id="resEthWeekday">Weekday: እሁድ (Sunday)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Holidays Screen -->
+      <section id="holidaysTab" class="tab-screen">
+        <div class="card">
+          <h2>Ethiopian Holidays & Feasts / በዓላት</h2>
+          <p class="text-subtitle">Major national and religious holidays for the selected year</p>
+          <div id="holidaysList" class="holidays-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
