@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ethcalendar-backend--ethcalendar-app.europe-west4.hosted.app/sitemap.xml
