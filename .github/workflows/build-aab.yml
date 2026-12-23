@@ -23,12 +23,31 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Override the action's default "tools" package, which no longer exists.
+          packages: 'platform-tools'
 
-      - name: Point Bubblewrap at the installed JDK and Android SDK
+      - name: Build a Bubblewrap-compatible Android SDK
+        # Bubblewrap 1.28 requires the SDK root to contain bin/ or tools/, and
+        # build-tools 36.1.0 specifically. The runner's ANDROID_HOME uses the newer
+        # layout (tools under cmdline-tools/latest), so we assemble our own root.
+        run: |
+          SDK="$HOME/android-sdk"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          mkdir -p "$SDK"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK" "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+          ln -sfn "$ANDROID_HOME/cmdline-tools/latest/bin" "$SDK/bin"
+          echo "ANDROID_SDK_PATH=$SDK" >> "$GITHUB_ENV"
+          # Gradle fails if ANDROID_HOME and ANDROID_SDK_ROOT disagree, so point both at our root.
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+
+      - name: Point Bubblewrap at the JDK and the SDK root
         run: |
           mkdir -p "$HOME/.bubblewrap"
           cat > "$HOME/.bubblewrap/config.json" <<CFG
-          {"jdkPath":"${JAVA_HOME}","androidSdkPath":"${ANDROID_HOME}"}
+          {"jdkPath":"${JAVA_HOME}","androidSdkPath":"${ANDROID_SDK_PATH}"}
           CFG
 
       - name: Restore signing keystore

@@ -1,5 +1,5 @@
 {
-  "packageId": "com.ethcalendar.app",
+  "packageId": "com.solomon.ethiopiancalendar",
   "host": "ethcalendar-backend--ethcalendar-app.europe-west4.hosted.app",
   "name": "EthCalendar",
   "launcherName": "EthCalendar",
@@ -20,7 +20,7 @@
     "path": "./android.keystore",
     "alias": "ethcalendar"
   },
-  "appVersionCode": 1,
+  "appVersionCode": 3,
   "appVersionName": "1.0.0",
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",

@@ -3,7 +3,7 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.ethcalendar.app",
+      "package_name": "com.solomon.ethiopiancalendar",
       "sha256_cert_fingerprints": ["C6:8D:0F:03:6F:C3:50:0D:99:22:5C:8B:F0:C9:54:45:C8:14:B7:AF:E8:E8:7D:27:43:1E:CC:EF:7D:C8:11:B0"]
     }
   }
